@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>냉털시간</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#1f4fd8">
+<meta name="apple-mobile-web-app-title" content="냉털시간">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-180.png">
+<script>
+var APP='https://script.google.com/macros/s/AKfycbxuO7nsL-Bg43iXSfiT0sebNHkyzyk8fpaQTK4FTB_iZE12-nnHe0OFURjYOwTENK5-yQ/exec';
+// 홈 화면 아이콘으로 열면 주소에 go=1이 붙어 있어 바로 앱으로 넘어간다
+if(/[?&]go=1/.test(location.search))location.replace(APP);
+</script>
+<style>
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:#1f4fd8;color:#fff;font:17px/1.6 sans-serif;word-break:keep-all;display:grid;place-items:center;padding:24px}
+main{max-width:420px;width:100%;text-align:center}
+img{width:150px;height:150px;display:block;margin:0 auto}
+h1{font-size:34px;margin:4px 0 20px}
+a{display:block;background:#ffc93c;color:#101a3d;font-weight:700;text-decoration:none;border-radius:14px;padding:15px;margin-bottom:22px}
+section{text-align:left;background:#ffffff1f;border-radius:14px;padding:16px 18px}
+h2{font-size:18px;margin:0 0 6px}ol{margin:0;padding-left:22px}
+[hidden]{display:none}
+</style></head><body><main>
+<img src="icon-192.png" alt=""><h1>냉털시간</h1>
+<a id="out" hidden>크롬·사파리로 열기</a>
+<a id="open">냉털시간 열기</a>
+<section id="add"><h2>홈 화면에 추가하기</h2>
+<ol id="and"><li>크롬 오른쪽 위 <b>점 3개</b>를 누르세요</li><li><b>홈 화면에 추가</b>를 누르세요</li><li>이름을 확인하고 <b>추가</b>를 누르세요</li></ol>
+<ol id="ios" hidden><li>사파리 <b>공유 버튼</b>(네모에 화살표)을 누르세요</li><li><b>홈 화면에 추가</b>를 누르세요</li><li>오른쪽 위 <b>추가</b>를 누르세요</li></ol></section>
+</main><script>
+var $=function(i){return document.getElementById(i)},ua=navigator.userAgent;
+$('open').href=APP;
+if(/iPhone|iPad/.test(ua)){$('ios').hidden=false;$('and').hidden=true}
+if(/KAKAOTALK/i.test(ua)){ // 카톡 안에서는 홈 화면 추가와 구글 로그인이 안 된다
+  $('out').hidden=false;$('open').hidden=true;$('add').hidden=true;
+  $('out').href='kakaotalk://web/openExternal?url='+encodeURIComponent(location.href);
+}else if(!/[?&]go=1/.test(location.search))history.replaceState(null,'','?go=1'); // 지금 추가하면 이 주소가 저장된다
+</script></body></html>
