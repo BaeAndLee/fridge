@@ -27,6 +27,7 @@ h2{font-size:18px;margin:0 0 6px}ol{margin:0;padding-left:22px}
 <img src="icon-192.png" alt=""><h1>냉털시간</h1>
 <a id="out" hidden>크롬·사파리로 열기</a>
 <a id="open">냉털시간 열기</a>
+<section id="tip" hidden><h2>크롬이 안 열리면</h2>크롬 앱을 직접 열고 주소창에 <b>baeandlee.github.io/fridge</b>를 적어주세요.</section>
 <section id="add"><h2>홈 화면에 추가하기</h2>
 <ol id="and"><li>크롬 오른쪽 위 <b>점 3개</b>를 누르세요</li><li><b>홈 화면에 추가</b>를 누르세요</li><li>이름을 확인하고 <b>추가</b>를 누르세요</li></ol>
 <ol id="ios" hidden><li>사파리 <b>공유 버튼</b>(네모에 화살표)을 누르세요</li><li><b>홈 화면에 추가</b>를 누르세요</li><li>오른쪽 위 <b>추가</b>를 누르세요</li></ol></section>
@@ -34,8 +35,13 @@ h2{font-size:18px;margin:0 0 6px}ol{margin:0;padding-left:22px}
 var $=function(i){return document.getElementById(i)},ua=navigator.userAgent;
 $('open').href=APP;
 if(/iPhone|iPad/.test(ua)){$('ios').hidden=false;$('and').hidden=true}
-if(/KAKAOTALK/i.test(ua)){ // 카톡 안에서는 홈 화면 추가와 구글 로그인이 안 된다
+var PAGE=location.origin+location.pathname,android=/Android/.test(ua);
+if(/KAKAOTALK/i.test(ua)||/SamsungBrowser/.test(ua)){ // 카톡 안이나 삼성 인터넷이면 크롬(아이폰은 사파리)으로 보낸다
   $('out').hidden=false;$('open').hidden=true;$('add').hidden=true;
-  $('out').href='kakaotalk://web/openExternal?url='+encodeURIComponent(location.href);
+  $('out').textContent=android?'크롬으로 열기':'사파리로 열기';
+  $('out').href=android
+    ?'intent://'+PAGE.replace(/^https?:\/\//,'')+'#Intent;scheme=https;package=com.android.chrome;end'
+    :'kakaotalk://web/openExternal?url='+encodeURIComponent(PAGE);
+  if(android)$('tip').hidden=false;
 }else if(!/[?&]go=1/.test(location.search))history.replaceState(null,'','?go=1'); // 지금 추가하면 이 주소가 저장된다
 </script></body></html>
